@@ -1,15 +1,15 @@
 // Proyecto: Dorilocos - Registro de productos y precios
-//Asignatura: Fundamentos de Programación
+//Asignatura: Fundamentos de Programacion
 //Carrera de Telecomunicaciones - Universidad de las Fuerzas Armadas ESPE
 //Equipo: Moposita Luis, Campo Rober, Burbano Sury, Guacho Cesar
 //Tutora: Ing. Jenny A. Ruiz R.
 
 //Historias de usuario implementadas:
-//REQ001 - Menú principal de Dorilocos
-//REQ002 - Ingresar productos (código, nombre y precio)
+//REQ001 - Menu principal de Dorilocos
+//REQ002 - Ingresar productos (codigo, nombre y precio)
 //REQ003 - Ver lista de productos y precios
-//REQ004 - Renovación de precios
-//REQ005 - Gestión de productos (agregar y eliminar)
+//REQ004 - Renovacion de precios
+//REQ005 - Gestion de productos (agregar y eliminar)
 
 
 #include <stdio.h>
@@ -71,7 +71,7 @@ void recortarEspacios(char *texto)
     }
 }
 
-/* Lee una línea de texto de forma segura (sin desbordar el arreglo) */
+/* Lee una linea de texto de forma segura (sin desbordar el arreglo) */
 void leerTexto(const char *mensaje, char *destino, int tam)
 {
     int len, c;
@@ -92,7 +92,7 @@ void leerTexto(const char *mensaje, char *destino, int tam)
     recortarEspacios(destino);
 }
 
-/* Lee un precio y repite la pregunta hasta que sea un número mayor que 0 */
+/* Lee un precio y repite la pregunta hasta que sea un numero mayor que 0 */
 float leerPrecio(const char *mensaje)
 {
     char buffer[30];
@@ -119,7 +119,7 @@ float leerPrecio(const char *mensaje)
 
         if (!valido)
         {
-            printf("Precio inválido. Escriba solo números (ejemplo: 1.50).\n");
+            printf("Precio invalido. Escriba solo numeros (ejemplo: 1.50).\n");
             continue;
         }
 
@@ -131,7 +131,7 @@ float leerPrecio(const char *mensaje)
     }
 }
 
-/* Lee la opción del menú; devuelve -1 si lo escrito no es un número entero */
+/* Lee la opciÃ³n del menu; devuelve -1 si lo escrito no es un numero entero */
 int leerOpcion(const char *mensaje)
 {
     char buffer[10];
@@ -146,7 +146,7 @@ int leerOpcion(const char *mensaje)
     return atoi(buffer);
 }
 
-/* Compara dos textos sin importar mayúsculas o minúsculas */
+/* Compara dos textos sin importar mayusculas o minusculas */
 int sonIguales(const char *a, const char *b)
 {
     int i = 0;
@@ -160,7 +160,7 @@ int sonIguales(const char *a, const char *b)
     return a[i] == '\0' && b[i] == '\0';
 }
 
-/* Devuelve la posición del producto con ese nombre, o -1 si no existe */
+/* Devuelve la posicion del producto con ese nombre, o -1 si no existe */
 int buscarPorNombre(const char *nombre)
 {
     int i;
@@ -170,7 +170,7 @@ int buscarPorNombre(const char *nombre)
     return -1;
 }
 
-/* Devuelve la posición del producto con ese código, o -1 si no existe */
+/* Devuelve la posicion del producto con ese codigo, o -1 si no existe */
 int buscarPorCodigo(const char *codigo)
 {
     int i;
@@ -180,16 +180,16 @@ int buscarPorCodigo(const char *codigo)
     return -1;
 }
 
-/* ---------- REQ001: Menú principal ---------- */
+/* ---------- REQ001: Menu principal ---------- */
 void mostrarMenu(void)
 {
     printf("\n=====================================\n");
-    printf("          MENÚ DE DORILOCOS\n");
+    printf("          MENU DE DORILOCOS\n");
     printf("=====================================\n");
     printf(" 1. Registrar producto\n");
     printf(" 2. Ver lista de productos\n");
     printf(" 3. Modificar precio\n");
-    printf(" 4. Gestión de productos\n");
+    printf(" 4. Gestion de productos\n");
     printf(" 5. Salir\n");
     printf("=====================================\n");
 }
@@ -205,30 +205,30 @@ void registrarProducto(void)
 
     if (totalProductos >= MAX_PRODUCTOS)
     {
-        printf("No hay espacio: se alcanzó el máximo de %d productos.\n", MAX_PRODUCTOS);
+        printf("No hay espacio: se alcanzo el maximo de %d productos.\n", MAX_PRODUCTOS);
         return;
     }
 
-    /* Código: no puede estar vacío ni repetido */
+    /* Codigo: no puede estar vacio ni repetido */
     while (1)
     {
-        leerTexto("Código del producto: ", codigo, sizeof(codigo));
+        leerTexto("Codigo del producto: ", codigo, sizeof(codigo));
         if (codigo[0] == '\0')
-            printf("El código no puede estar vacío. Intente de nuevo.\n");
+            printf("El codigo no puede estar vacio. Intente de nuevo.\n");
         else if (buscarPorCodigo(codigo) != -1)
-            printf("Ese código ya está registrado. Intente con otro.\n");
+            printf("Ese codigo ya esta registrado. Intente con otro.\n");
         else
             break;
     }
 
-    /* Nombre: no puede estar vacío ni repetido */
+    /* Nombre: no puede estar vacio ni repetido */
     while (1)
     {
         leerTexto("Nombre del producto: ", nombre, sizeof(nombre));
         if (nombre[0] == '\0')
-            printf("El nombre no puede estar vacío. Intente de nuevo.\n");
+            printf("El nombre no puede estar vacio. Intente de nuevo.\n");
         else if (buscarPorNombre(nombre) != -1)
-            printf("Ese producto ya está registrado. Intente con otro nombre.\n");
+            printf("Ese producto ya esta registrado. Intente con otro nombre.\n");
         else
             break;
     }
@@ -254,11 +254,11 @@ void verLista(void)
 
     if (totalProductos == 0)
     {
-        printf("Todavía no hay productos registrados.\n");
+        printf("Todavia no hay productos registrados.\n");
         return;
     }
 
-    printf("%-4s %-30s %10s\n", "N°", "NOMBRE", "PRECIO");
+    printf("%-4s %-30s %10s\n", "NÂ°", "NOMBRE", "PRECIO");
     printf("---------------------------------------------\n");
     for (i = 0; i < totalProductos; i++)
         printf("%-4d %-30s %10.2f\n", i + 1, nombres[i], precios[i]);
@@ -277,7 +277,7 @@ void modificarPrecio(void)
 
     if (totalProductos == 0)
     {
-        printf("No hay productos registrados. Regresando al menú.\n");
+        printf("No hay productos registrados. Regresando al menu.\n");
         return;
     }
 
@@ -286,7 +286,7 @@ void modificarPrecio(void)
 
     if (pos == -1)
     {
-        printf("El producto \"%s\" no existe. Regresando al menú.\n", nombre);
+        printf("El producto \"%s\" no existe. Regresando al menu.\n", nombre);
         return;
     }
 
@@ -297,22 +297,22 @@ void modificarPrecio(void)
     printf("Precio de \"%s\" actualizado a $%.2f.\n", nombres[pos], nuevoPrecio);
 }
 
-/* ---------- REQ005: Gestión de productos (agregar y eliminar) ---------- */
+/* ---------- REQ005: Gestion de productos (agregar y eliminar) ---------- */
 void gestionProductos(void)
 {
     int opcion;
 
-    printf("\n--- GESTIÓN DE PRODUCTOS ---\n");
+    printf("\n--- GESTION DE PRODUCTOS ---\n");
     printf(" 1. Agregar un producto nuevo\n");
     printf(" 2. Eliminar un producto que ya no se ofrece\n");
-    opcion = leerOpcion("Elija una opción: ");
+    opcion = leerOpcion("Elija una opcion: ");
 
     if (opcion == 1)
-        registrarProducto();   /* pide código, nombre y precio, guarda y confirma */
+        registrarProducto();   /* pide codigo, nombre y precio, guarda y confirma */
     else if (opcion == 2)
         eliminarProducto();
     else
-        printf("Opción inválida. Regresando al menú.\n");
+        printf("Opcion invalida. Regresando al menu.\n");
 }
 
 void eliminarProducto(void)
@@ -355,7 +355,7 @@ int main(void)
     int opcion;
 
 #ifdef _WIN32
-    SetConsoleOutputCP(65001);  /* para mostrar tildes y ñ en la consola */
+    SetConsoleOutputCP(65001);  /* para mostrar tildes y Ã± en la consola */
     SetConsoleCP(65001);
 #endif
 
@@ -364,7 +364,7 @@ int main(void)
     do
     {
         mostrarMenu();
-        opcion = leerOpcion("Escriba el número de la opción que desea: ");
+        opcion = leerOpcion("Escriba el nÃºmero de la opcion que desea: ");
 
         switch (opcion)
         {
@@ -381,10 +381,10 @@ int main(void)
                 gestionProductos();
                 break;
             case 5:
-                printf("\nGracias por usar Dorilocos. ¡Hasta pronto!\n");
+                printf("\nGracias por usar Dorilocos. Â¡Hasta pronto!\n");
                 break;
             default:
-                printf("Opción inválida. Elija un número del 1 al 5.\n");
+                printf("OpciÃ³n invalida. Elija un numero del 1 al 5.\n");
         }
     } while (opcion != 5);
 
