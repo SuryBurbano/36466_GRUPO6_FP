@@ -364,7 +364,7 @@ int main(void)
     do
     {
         mostrarMenu();
-        opcion = leerOpcion("Escriba el número de la opcion que desea: ");
+        opcion = leerOpcion("Escriba el numero de la opcion que desea: ");
 
         switch (opcion)
         {
@@ -381,10 +381,10 @@ int main(void)
                 gestionProductos();
                 break;
             case 5:
-                printf("\nGracias por usar Dorilocos. ¡Hasta pronto!\n");
+                printf("\nGracias por usar Dorilocos. Hasta pronto\n");
                 break;
             default:
-                printf("Opción invalida. Elija un numero del 1 al 5.\n");
+                printf("Opcion invalida. Elija un numero del 1 al 5.\n");
         }
     } while (opcion != 5);
 
