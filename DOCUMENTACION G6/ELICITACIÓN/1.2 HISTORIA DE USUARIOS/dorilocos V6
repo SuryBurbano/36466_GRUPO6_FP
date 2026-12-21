@@ -21,10 +21,10 @@
 #include <ctype.h>
 #include <time.h>
 #ifdef _WIN32
-#include <direct.h>                 
+#include <direct.h>                 /* _mkdir en Windows */
 #define CREAR_CARPETA(n) _mkdir(n)
 #else
-#include <sys/stat.h>               
+#include <sys/stat.h>               /* mkdir en Linux */
 #define CREAR_CARPETA(n) mkdir(n, 0777)
 #endif
 
@@ -32,7 +32,8 @@
 #define LONG_CODIGO   20
 #define LONG_NOMBRE   50
 #define CARPETA       "Productos dorilocos"
-#define ARCHIVO       CARPETA "/productos.txt"
+#define ARCHIVO       CARPETA "/productos.txt"          /* datos del programa */
+#define REPORTE       CARPETA "/Lista de productos.txt" /* version ordenada para leer */
 
 /* Arreglos paralelos donde se guardan los productos */
 char  codigos[MAX_PRODUCTOS][LONG_CODIGO];
@@ -59,6 +60,7 @@ void  leerFecha(int *d, int *m, int *a);
 int   diasRestantes(int pos);
 void  avisoCaducidad(int pos);
 void  guardarArchivo(void);
+void  guardarReporte(void);
 void  cargarArchivo(void);
 void  mostrarPresentacion(void);
 void  mostrarMenu(void);
@@ -313,6 +315,60 @@ void guardarArchivo(void)
         fprintf(f, "%s;%s;%.2f;%d;%d;%d;%d\n", codigos[i], nombres[i],
                 precios[i], categorias[i], dias[i], meses[i], anios[i]);
     fclose(f);
+
+    guardarReporte(); /* mantiene al dia la lista ordenada */
+}
+
+/* Crea "Lista de productos.txt": una tabla ordenada y facil de leer */
+void guardarReporte(void)
+{
+    FILE *f = fopen(REPORTE, "w");
+    const char *nombreCategoria[] = {"", "Fruta/Vegetal", "Bebida", "Otro"};
+    const char *linea =
+        "----------------------------------------------------------------------------------------------------";
+    time_t ahora = time(NULL);
+    struct tm *t = localtime(&ahora);
+    int i, faltan, limite;
+    const char *estado;
+
+    if (f == NULL)
+    {
+        printf("Error: no se pudo crear la lista ordenada.\n");
+        return;
+    }
+
+    fprintf(f, "====================================================================================================\n");
+    fprintf(f, "                          DORILOCOS - LISTA DE PRODUCTOS Y PRECIOS\n");
+    fprintf(f, "====================================================================================================\n");
+    fprintf(f, "Actualizado: %02d/%02d/%04d %02d:%02d\n", t->tm_mday, t->tm_mon + 1,
+            t->tm_year + 1900, t->tm_hour, t->tm_min);
+    fprintf(f, "Total de productos: %d\n\n", totalProductos);
+
+    fprintf(f, "%-4s %-12s %-30s %-14s %10s  %-10s  %s\n",
+            "No.", "CODIGO", "NOMBRE", "CATEGORIA", "PRECIO USD", "CADUCIDAD", "ESTADO");
+    fprintf(f, "%s\n", linea);
+
+    if (totalProductos == 0)
+        fprintf(f, "(Todavia no hay productos registrados)\n");
+
+    for (i = 0; i < totalProductos; i++)
+    {
+        faltan = diasRestantes(i);
+        limite = (categorias[i] == 1) ? 3 : 15;
+        if (faltan < 0)
+            estado = "CADUCADO";
+        else if (faltan <= limite)
+            estado = "POR CADUCAR";
+        else
+            estado = "Vigente";
+
+        fprintf(f, "%-4d %-12s %-30s %-14s %10.2f  %02d/%02d/%04d  %s\n",
+                i + 1, codigos[i], nombres[i], nombreCategoria[categorias[i]],
+                precios[i], dias[i], meses[i], anios[i], estado);
+    }
+
+    fprintf(f, "%s\n", linea);
+    fclose(f);
 }
 
 /* Carga los productos guardados al iniciar el programa */
@@ -546,6 +602,7 @@ int main(void)
 
     CREAR_CARPETA(CARPETA); /* si ya existe, no pasa nada */
     cargarArchivo();
+    guardarReporte();       /* deja la lista ordenada al dia desde el inicio */
     mostrarPresentacion();  /* pantalla de bienvenida antes del menu */
 
     do
