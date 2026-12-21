@@ -21,10 +21,10 @@
 #include <ctype.h>
 #include <time.h>
 #ifdef _WIN32
-#include <direct.h>                 /* _mkdir en Windows */
+#include <direct.h>                 
 #define CREAR_CARPETA(n) _mkdir(n)
 #else
-#include <sys/stat.h>               /* mkdir en Linux */
+#include <sys/stat.h>               
 #define CREAR_CARPETA(n) mkdir(n, 0777)
 #endif
 
