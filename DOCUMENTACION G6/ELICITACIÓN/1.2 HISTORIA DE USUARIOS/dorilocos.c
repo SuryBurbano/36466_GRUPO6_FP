@@ -313,7 +313,15 @@ void cargarArchivo(void)
     int n;
 
     if (f == NULL)
-        return; /* la primera vez todavia no existe */
+    {
+        /* La primera vez no existe: se crea vacio */
+        f = fopen(ARCHIVO, "w");
+        if (f == NULL)
+            printf("Error: no se pudo crear el fichero.\n");
+        else
+            fclose(f);
+        return;
+    }
 
     while (totalProductos < MAX_PRODUCTOS && fgets(linea, sizeof(linea), f) != NULL)
     {
